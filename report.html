@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Groups Report</title>
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --ink-muted: #555555;
+    --rule: #d6d6d6;
+    --panel: #f3f6f9;
+    --accent: #0072b2;
+    --note: #fbf6ec;
+    --note-edge: #d55e00;
+    --page: #ffffff;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    max-width: 44rem;
+    margin: 2.5rem auto;
+    padding: 0 16px;
+  }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: 0.3rem; }
+  h2 { font-size: 1.25rem; margin-top: 2.2rem; padding-bottom: 0.25rem; border-bottom: 2px solid var(--accent); }
+  h3 { font-size: 1.05rem; margin-top: 1.4rem; margin-bottom: 0.3rem; }
+  p { margin: 0.5rem 0 0.8rem; }
+  .meta { color: var(--ink-muted); margin-top: 0; }
+  .box { background: var(--panel); border-radius: 6px; padding: 0.8rem 1.1rem; margin: 1rem 0; }
+  .box h2, .box h3 { margin-top: 0.2rem; border: none; }
+  .note { background: var(--note); border-left: 4px solid var(--note-edge); padding: 0.6rem 1rem; margin: 1rem 0; }
+  ul, ol { padding-left: 1.3rem; }
+  li { margin: 0.3rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0.7rem 0 1rem; font-size: 0.92rem; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 0.35rem 0.5rem; text-align: right; vertical-align: top; }
+  th { border-bottom: 2px solid var(--ink); }
+  th:first-child, td:first-child, .left { text-align: left; }
+  .table-wrap { overflow-x: auto; }
+  figure { margin: 1.3rem 0; }
+  figure img { display: block; max-width: 100%; margin: 0 auto; }
+  figcaption { color: var(--ink-muted); font-size: 0.92rem; margin-top: 0.4rem; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 0.88em; background: #f0f0f0; padding: 0 0.2em; border-radius: 3px; }
+  dt { font-weight: 600; margin-top: 0.6rem; }
+  dd { margin: 0.1rem 0 0 1.2rem; }
+  .refs li { font-size: 0.95rem; }
+  @media print {
+    body { margin: 0 auto; font-size: 10.5pt; }
+    h2, h3 { break-after: avoid; }
+    table, figure, .box, .note { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Finding groups of stars with graphs</h1>
+<p class="meta">Charlotte Warren · progress report · 11 November 2026</p>
+
+<div class="box">
+  <h2>In short</h2>
+  <p>I took about 290,000 stars within 100 parsecs of the Sun and treated them as a network: each star is a point, and two stars are joined if they are close together in space. Groups of joined stars are candidate star clusters.</p>
+  <p>The method finds three well-known clusters without being told where to look:</p>
+  <ul>
+    <li><strong>The Hyades</strong>, the nearest large cluster, at 47 pc.</li>
+    <li><strong>Coma Berenices</strong>, at 85 pc.</li>
+    <li><strong>The η Chamaeleontis cluster</strong>, a small young cluster at about 99 pc, probably.</li>
+  </ul>
+  <p>Their distances match the published values. All three groups are much bigger than groups that appear by chance in randomly placed points.</p>
+</div>
+
+<h2>1. The question</h2>
+<p>Stars are often born in groups, from the same cloud of gas. Some groups stay together for hundreds of millions of years as <strong>star clusters</strong>. Can a simple network method find these clusters using only the stars' positions in 3D?</p>
+<p>My earlier project used only where stars appear on the sky. That has a problem: two stars can look close on the sky but be very far apart in depth. This project adds each star's distance, so "close" means close in real 3D space.</p>
+
+<h2>2. The data</h2>
+<p>I used the <strong>Gaia Catalogue of Nearby Stars</strong> (Gaia Collaboration 2021). Gaia is a space telescope that measures the positions, distances and brightnesses of stars very precisely. The catalogue lists 331,312 objects that are probably within 100 parsecs of the Sun. One parsec (pc) is about 3.3 light years.</p>
+<p>For each star I used:</p>
+<ul>
+  <li>its <strong>distance</strong> from the Sun,</li>
+  <li>its <strong>position in 3D</strong> (x, y, z, in parsecs),</li>
+  <li>its <strong>apparent brightness</strong> in Gaia's G band.</li>
+</ul>
+<p>330,881 objects have a brightness measurement. I removed the other 431.</p>
+
+<h2>3. Choosing a fair sample</h2>
+<p>To compare one part of space with another fairly, the sample must contain <em>every</em> star of a given type within a fixed volume. Otherwise nearby stars, which are easier to see, would be over-represented. This is called a <strong>volume-limited sample</strong>.</p>
+
+<h3>Which distance?</h3>
+<p>Gaia measures distance through <strong>parallax</strong>, the tiny back-and-forth shift in a star's position as the Earth orbits the Sun. Every parallax has some uncertainty, so each star really has a range of likely distances. I used the <strong>median</strong> of that range, which the catalogue provides. It is a better single estimate than simply inverting the parallax when the uncertainty is large. The 3D positions in the catalogue use the same distance, so everything is consistent.</p>
+<p>For most stars the choice makes almost no difference: the median difference between the two estimates is 0.0107 pc. For the least precise 1% of stars, the difference is 4.036 pc or more.</p>
+
+<h3>Why the catalogue goes beyond 100 pc</h3>
+<p>The catalogue's authors started from everything that might be within 125 pc, so that measurement errors would not make them miss real members of the 100 pc sample (Sect. 2). They kept any star with at least a 1% chance of lying inside 100 pc (Sect. 3, Eq. 1). As a result, about 9% of the catalogue is probably outside 100 pc (abstract). My distance cut at 100 pc removed 30,609 stars.</p>
+
+<h3>How faint can Gaia see?</h3>
+<figure>
+  <img src="gmag_histogram_log.png" alt="Histogram of the number of stars against apparent G magnitude on a logarithmic vertical axis, with a dashed line at G = 20.">
+  <figcaption><strong>Figure 1.</strong> Number of stars at each apparent brightness. On the magnitude scale, larger numbers mean fainter stars. The vertical axis is logarithmic, so both the rare bright stars and the steep drop at the faint end are visible. The dashed line is at G = 20.</figcaption>
+</figure>
+<p>No brightness cut was applied when the catalogue was built (Sect. 2.1), so the drop at the faint end is simply where Gaia stops detecting stars. Most stars have magnitudes around 15. The number of stars falls steeply beyond about G = 20.7, and the faintest star in the catalogue has G = 21.14.</p>
+<p>Compared with a deeper survey (Pan-STARRS), Gaia finds 99% of stars down to G = 19.5, 95% at G = 20.5 and 50% at G = 21.0 (Sect. 4.1.1). The exact limit varies across the sky. At the bright end, Gaia's measurements become unreliable around G = 3. A few brighter stars are still in the catalogue, as Figure 1 shows, but some of the brightest nearby stars are missing.</p>
+
+<h3>The cut</h3>
+<p>A star's <strong>absolute magnitude</strong> (M<sub>G</sub>) is how bright it would look from a standard distance of 10 pc, so it measures how bright the star really is. At 100 pc, a star with M<sub>G</sub> = 15 has G = 20. So if I keep only stars brighter than M<sub>G</sub> = 15 and closer than 100 pc, Gaia should detect almost all of them.</p>
+<p>That gives a sample of <strong>288,233 stars</strong>. From the completeness figures above, it is about 95–99% complete, not 100%.</p>
+
+<figure>
+  <img src="distance_vs_MG.png" alt="Scatter plot of distance against absolute magnitude, with coloured lines of constant apparent magnitude and dotted lines at 100 pc and absolute magnitude 15.">
+  <figcaption><strong>Figure 2.</strong> Distance against true brightness for every star in the catalogue. Very faint stars can only be seen when they are close, so the right-hand edge of the data curves down along a line of constant apparent brightness. The dotted lines mark the cut: closer than 100 pc and brighter than M<sub>G</sub> = 15. To the left of M<sub>G</sub> = 15, the data fill the whole 100 pc range.</figcaption>
+</figure>
+
+<h2>4. How crowded is our neighbourhood?</h2>
+<p>The sample's 288,233 stars fill a sphere of radius 100 pc, a volume of 4.189 million cubic parsecs. That is <strong>0.0688 stars per cubic parsec</strong>, or roughly one star in every cube 2.4 pc on a side.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Way of measuring</th><th class="left">Idea</th><th>Typical separation</th></tr>
+  <tr><td>Cube</td><td class="left">Each star gets its own cube; take the cube's side</td><td>2.440 pc</td></tr>
+  <tr><td>Sphere</td><td class="left">Each star gets its own sphere; take the distance between two touching spheres</td><td>3.028 pc</td></tr>
+</table>
+</div>
+<p>The two methods differ only by a fixed geometric factor (their ratio is 1.241), so they describe the same thing. I use the cube value, <strong>R = 2.440 pc</strong>, as the reference scale.</p>
+
+<h2>5. Turning stars into a network</h2>
+<p>Each star is a point, or <strong>node</strong>. Two stars are joined by a line, or <strong>edge</strong>, if they are closer than a chosen distance called the <strong>linking length</strong>. A group of stars connected through chains of edges is called a <strong>connected component</strong>. Astronomers call this method <strong>friends-of-friends</strong>: your friends' friends are in your group too.</p>
+
+<div class="note">
+  <p><strong>The key choice is the linking length.</strong> If it is too short, nothing links up. If it is too long, almost every star joins one enormous group, called the <strong>giant component</strong>, and real clusters disappear inside it.</p>
+</div>
+
+<p>To find a sensible value, I tried nine linking lengths, from 0.2R to 1.0R. To tell real groups from chance, I repeated each one on <strong>random points</strong>: the same number of points scattered evenly through the same sphere. Random points still form small groups by chance, so a real cluster has to be clearly bigger than those.</p>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Linking length (×R)</th><th>Linking length (pc)</th><th>Real stars: largest group</th><th>Real stars: 2nd largest</th><th>Random points: largest group</th><th>Random points: 2nd largest</th></tr>
+  <tr><td>0.2</td><td>0.488</td><td>17</td><td>12</td><td>4</td><td>4</td></tr>
+  <tr><td>0.3</td><td>0.732</td><td>67</td><td>13</td><td>5</td><td>5</td></tr>
+  <tr><td>0.4</td><td>0.976</td><td>130</td><td>16</td><td>9</td><td>8</td></tr>
+  <tr><td>0.5</td><td>1.220</td><td>200</td><td>60</td><td>12</td><td>11</td></tr>
+  <tr><td>0.6</td><td>1.464</td><td>440</td><td>68</td><td>22</td><td>22</td></tr>
+  <tr><td>0.7</td><td>1.708</td><td>728</td><td>107</td><td>59</td><td>56</td></tr>
+  <tr><td>0.8</td><td>1.952</td><td>1,400</td><td>280</td><td>240</td><td>240</td></tr>
+  <tr><td>0.9</td><td>2.196</td><td>137,110</td><td>3,255</td><td>194,473</td><td>610</td></tr>
+  <tr><td>1.0</td><td>2.440</td><td>267,528</td><td>62</td><td>273,723</td><td>58</td></tr>
+</table>
+</div>
+<p>What the table shows:</p>
+<ul>
+  <li><strong>The giant component appears between 0.8R and 0.9R.</strong> At 1.0R, nearly every star is in one group, so the linking length must stay well below the typical separation.</li>
+  <li><strong>Below that, real stars form much bigger groups than random points.</strong> At 0.5R, the largest real group has 200 stars, while the largest random group has 12.</li>
+  <li><strong>By 0.8R, the real and random groups are similar in size</strong>, so groups found at that length cannot be trusted.</li>
+</ul>
+
+<h2>6. What the network found</h2>
+<p>At a linking length of <strong>0.5R = 1.220 pc</strong>, the largest random group has 12 stars, which I treat as the chance level. Eleven real groups are bigger than that, holding 404 stars between them. The five largest are:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Group</th><th>Stars</th><th>Distance (pc)</th><th>Typical radius (pc)</th><th>Sky position (RA, Dec)</th><th class="left">Probably</th></tr>
+  <tr><td>1 (largest)</td><td>200</td><td>47.1</td><td>2.54</td><td>66.6°, +15.6°</td><td class="left">Hyades</td></tr>
+  <tr><td>2</td><td>60</td><td>43.4</td><td>2.63</td><td>67.3°, +18.7°</td><td class="left">Part of the Hyades</td></tr>
+  <tr><td>3</td><td>29</td><td>85.3</td><td>1.57</td><td>185.8°, +26.0°</td><td class="left">Coma Berenices</td></tr>
+  <tr><td>4</td><td>19</td><td>48.7</td><td>2.16</td><td>67.7°, +22.1°</td><td class="left">Part of the Hyades</td></tr>
+  <tr><td>5</td><td>15</td><td>98.6</td><td>0.43</td><td>130.6°, −79.0°</td><td class="left">η Chamaeleontis cluster</td></tr>
+</table>
+</div>
+<p>"Distance" is the distance of the group's centre from the Sun. "Typical radius" is the median distance of its stars from that centre. The sky position is that of the star nearest the centre.</p>
+
+<figure>
+  <img src="groups_sky.png" alt="Map of the whole sky with all sample stars in light grey and the five largest groups highlighted in different colours and marker shapes.">
+  <figcaption><strong>Figure 3.</strong> The five largest groups on a map of the whole sky. Each group has its own colour and marker shape. Groups 1, 2 and 4 sit together, in the constellation Taurus. Near the bottom of the map the projection squeezes the sky together, so group 5 appears near the 30° line although its real position is RA 130.6°.</figcaption>
+</figure>
+
+<h3>Comparison with the published clusters</h3>
+<p>The GCNS paper describes these clusters in Sect. 5.5.</p>
+<ul>
+  <li><strong>Hyades.</strong> The paper places it at about 47 pc, and my largest group is at 47.1 pc. The paper confirms 510 of 515 previously known members. My group is smaller, as expected, for two reasons:
+    <ul>
+      <li>those members include stars fainter than my M<sub>G</sub> = 15 cut,</li>
+      <li>they extend to about 20 pc from the centre, while a 1.2 pc linking length only picks up the dense core.</li>
+    </ul>
+    I deliberately did <em>not</em> adjust the linking length to reach about 500 members, because that would be fitting the method to the answer.</li>
+  <li><strong>Coma Berenices.</strong> The paper places it at about 86 pc, and my group 3 is at 85.3 pc. The cluster's sphere of gravitational influence (its tidal radius) is about 7 pc, so my 29 stars, within 2.5 pc of the centre, are its core. The paper confirms 146 known members and adds 15 new ones.</li>
+  <li><strong>η Chamaeleontis.</strong> Group 5 is very probably this young cluster, only about 8 million years old. It has at least 23 known members, centred at RA 130.33°, Dec −78.96°, at about 97–99 pc (arXiv:2106.14531). That matches my group's position and distance. It sits right at the 100 pc edge of my sample, so some of its members may have been cut off.</li>
+</ul>
+
+<h2>7. Does the result depend on the linking length?</h2>
+<p>To check that the groups aren't an accident of one particular choice, I followed groups 1 and 3 as the linking length changed. Each was tracked through the star nearest its centre.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Linking length (×R)</th><th>Linking length (pc)</th><th>Hyades group: stars</th><th>Groups 2 and 4 joined in?</th><th>Coma Ber group: stars</th></tr>
+  <tr><td>0.3</td><td>0.732</td><td>67</td><td>No</td><td>1</td></tr>
+  <tr><td>0.4</td><td>0.976</td><td>130</td><td>No</td><td>8</td></tr>
+  <tr><td>0.5</td><td>1.220</td><td>200</td><td>No</td><td>29</td></tr>
+  <tr><td>0.6</td><td>1.464</td><td>440</td><td>Yes</td><td>68</td></tr>
+  <tr><td>0.7</td><td>1.708</td><td>728</td><td>Yes</td><td>107</td></tr>
+</table>
+</div>
+<p>Both groups exist across the whole range and grow steadily as the linking length increases. Groups 2 and 4 merge into the Hyades group at 0.6R, which supports them being parts of the same cluster that a shorter linking length splits apart. At 0.3R, the star used to track Coma Ber is not yet linked to anything, so that row does not mean the cluster has disappeared.</p>
+
+<h2>8. Limitations</h2>
+<ul>
+  <li><strong>Distances have errors.</strong> For the least precise stars, the distance uncertainty is comparable to the linking length, so a few links will be wrong.</li>
+  <li><strong>The chance level is rough.</strong> It comes from a single set of random points. Different random sets would give slightly different values.</li>
+  <li><strong>Clusters at the edge are cut off.</strong> Groups near 100 pc, such as η Cha, can lose members outside the sample.</li>
+  <li><strong>The sample is not perfectly complete.</strong> It is about 95–99% complete, and a few of the brightest nearby stars are missing.</li>
+  <li><strong>Being close is not proof of belonging together.</strong> Some stars in each group may just be passing through. Checking how the stars move is the next step.</li>
+</ul>
+
+<h2>9. Next steps</h2>
+<ol>
+  <li><strong>Find the linking length at which groups 1, 2 and 4 first merge</strong> into one Hyades group, using a finer scan between 0.50R and 0.60R.</li>
+  <li><strong>Make the chance level more reliable</strong> by repeating the random comparison about 10 times with different random points. Then check which real groups, including η Cha, are still clearly above chance.</li>
+  <li><strong>Use how the stars move across the sky (proper motion).</strong> Every star in the catalogue has one, unlike full 3D velocities, which only about a quarter of the sample has. Stars in a cluster move together, so adding proper motion to the network could remove stars that are only passing by.</li>
+</ol>
+
+<h2>Glossary</h2>
+<dl>
+  <dt>Parsec (pc)</dt><dd>A unit of distance used in astronomy, about 3.3 light years.</dd>
+  <dt>Parallax</dt><dd>The small apparent shift of a star as the Earth orbits the Sun. Nearer stars shift more, which is how Gaia measures distance.</dd>
+  <dt>Apparent magnitude (G)</dt><dd>How bright a star looks from Earth, measured in Gaia's G band. Larger numbers mean fainter stars.</dd>
+  <dt>Absolute magnitude (M<sub>G</sub>)</dt><dd>How bright a star would look from 10 pc away, which measures its true brightness.</dd>
+  <dt>Volume-limited sample</dt><dd>A sample that contains every star of a chosen type within a fixed volume, so it isn't biased towards stars that are easy to see.</dd>
+  <dt>Linking length</dt><dd>The maximum distance at which two stars are joined in the network. Every edge is shorter than this.</dd>
+  <dt>Connected component</dt><dd>A set of stars that are all linked to each other through chains of edges: one group.</dd>
+  <dt>Giant component</dt><dd>A single group containing most of the stars, which appears when the linking length is too long.</dd>
+  <dt>Proper motion</dt><dd>How fast a star appears to move across the sky, measured in milliarcseconds per year.</dd>
+  <dt>RA and Dec</dt><dd>Right ascension and declination, the sky's equivalent of longitude and latitude.</dd>
+</dl>
+
+<h2>References</h2>
+<ul class="refs">
+  <li>Gaia Collaboration et al. 2021, "Gaia Early Data Release 3: The Gaia Catalogue of Nearby Stars", A&amp;A 649, A6. VizieR catalogue J/A+A/649/A6.</li>
+  <li>η Chamaeleontis cluster membership and position: arXiv:2106.14531.</li>
+</ul>
+<p class="meta">Method: Python with pandas, NumPy, SciPy (k-d tree and connected components) and Matplotlib. The random comparison uses a fixed random seed (42), so it gives the same result every run.</p>
+
+</body>
+</html>
