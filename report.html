@@ -57,18 +57,18 @@
 <body>
 
 <h1>Finding groups of stars with graphs</h1>
-<p class="meta">Charlotte Warren · progress report · 11 November 2026</p>
+<p class="meta">Charlotte Warren · progress report · 17 November 2026</p>
 
 <div class="box">
   <h2>In short</h2>
   <p>I took about 290,000 stars within 100 parsecs of the Sun and treated them as a network: each star is a point, and two stars are joined if they are close together in space. Groups of joined stars are candidate star clusters.</p>
-  <p>The method finds three well-known clusters without being told where to look:</p>
+  <p>Without being told where to look, the method finds:</p>
   <ul>
-    <li><strong>The Hyades</strong>, the nearest large cluster, at 47 pc.</li>
+    <li><strong>The Hyades</strong>, the nearest large cluster, at 46–47 pc: one group of 374 stars once its three pieces join up.</li>
     <li><strong>Coma Berenices</strong>, at 85 pc.</li>
-    <li><strong>The η Chamaeleontis cluster</strong>, a small young cluster at about 99 pc, probably.</li>
+    <li><strong>The η Chamaeleontis cluster</strong>, very probably: a small, very compact young cluster at about 99 pc.</li>
   </ul>
-  <p>Their distances match the published values. All three groups are much bigger than groups that appear by chance in randomly placed points.</p>
+  <p>Their distances match the published values. The Hyades and Coma Berenices groups are bigger than the largest group found in any of ten sets of randomly placed points. The η Chamaeleontis group passes that test only at short linking lengths, which is expected for such a compact cluster.</p>
 </div>
 
 <h2>1. The question</h2>
@@ -130,7 +130,7 @@
   <p><strong>The key choice is the linking length.</strong> If it is too short, nothing links up. If it is too long, almost every star joins one enormous group, called the <strong>giant component</strong>, and real clusters disappear inside it.</p>
 </div>
 
-<p>To find a sensible value, I tried nine linking lengths, from 0.2R to 1.0R. To tell real groups from chance, I repeated each one on <strong>random points</strong>: the same number of points scattered evenly through the same sphere. Random points still form small groups by chance, so a real cluster has to be clearly bigger than those.</p>
+<p>To find a sensible range, I first tried nine linking lengths, from 0.2R to 1.0R. To tell real groups from chance, I repeated each one on <strong>random points</strong>: the same number of points scattered evenly through the same sphere. Random points still form small groups by chance, so a real cluster has to be clearly bigger than those. This first scan used a single set of random points; section 8 repeats the comparison with ten sets.</p>
 
 <div class="table-wrap">
 <table>
@@ -149,12 +149,12 @@
 <p>What the table shows:</p>
 <ul>
   <li><strong>The giant component appears between 0.8R and 0.9R.</strong> At 1.0R, nearly every star is in one group, so the linking length must stay well below the typical separation.</li>
-  <li><strong>Below that, real stars form much bigger groups than random points.</strong> At 0.5R, the largest real group has 200 stars, while the largest random group has 12.</li>
+  <li><strong>Below that, real stars form much bigger groups than random points.</strong> At 0.5R, the largest real group has 200 stars, while the largest random group in this one set has 12.</li>
   <li><strong>By 0.8R, the real and random groups are similar in size</strong>, so groups found at that length cannot be trusted.</li>
 </ul>
 
-<h2>6. What the network found</h2>
-<p>At a linking length of <strong>0.5R = 1.220 pc</strong>, the largest random group has 12 stars, which I treat as the chance level. Eleven real groups are bigger than that, holding 404 stars between them. The five largest are:</p>
+<h2>6. The largest groups at 0.5R</h2>
+<p>At a linking length of <strong>0.5R = 1.220 pc</strong>, far from the giant-component transition, the five largest groups are:</p>
 <div class="table-wrap">
 <table>
   <tr><th>Group</th><th>Stars</th><th>Distance (pc)</th><th>Typical radius (pc)</th><th>Sky position (RA, Dec)</th><th class="left">Probably</th></tr>
@@ -165,28 +165,80 @@
   <tr><td>5</td><td>15</td><td>98.6</td><td>0.43</td><td>130.6°, −79.0°</td><td class="left">η Chamaeleontis cluster</td></tr>
 </table>
 </div>
-<p>"Distance" is the distance of the group's centre from the Sun. "Typical radius" is the median distance of its stars from that centre. The sky position is that of the star nearest the centre.</p>
+<p>"Distance" is the distance of the group's centre from the Sun. "Typical radius" is the median distance of its stars from that centre. The sky position is that of the star nearest the centre. Whether each group is bigger than chance is tested properly in section 8.</p>
 
 <figure>
   <img src="groups_sky.png" alt="Map of the whole sky with all sample stars in light grey and the five largest groups highlighted in different colours and marker shapes.">
-  <figcaption><strong>Figure 3.</strong> The five largest groups on a map of the whole sky. Each group has its own colour and marker shape. Groups 1, 2 and 4 sit together, in the constellation Taurus. Near the bottom of the map the projection squeezes the sky together, so group 5 appears near the 30° line although its real position is RA 130.6°.</figcaption>
+  <figcaption><strong>Figure 3.</strong> The five largest groups at 0.5R on a map of the whole sky. Each group has its own colour and marker shape. Groups 1, 2 and 4 sit together, in the constellation Taurus. Near the bottom of the map the projection squeezes the sky together, so group 5 appears near the 30° line although its real position is RA 130.6°.</figcaption>
 </figure>
+
+<h2>7. Choosing the linking length: when do the Hyades pieces join up?</h2>
+<p>At 0.5R the Hyades appears as three separate groups (1, 2 and 4). A cluster is densest in its middle and thins out towards its edge, so a short linking length links up the core first and leaves sparser outer clumps separate. I scanned from 0.50R to 0.60R in steps of 0.01R, following one star near the centre of each piece, to find the shortest linking length at which all three are in one group. The table gives the size of the group holding the main piece, and whether the star followed in each of the other two pieces is in that same group yet.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Linking length (×R)</th><th>Linking length (pc)</th><th>Hyades group: stars</th><th>Piece 2 joined?</th><th>Piece 4 joined?</th></tr>
+  <tr><td>0.50</td><td>1.220</td><td>200</td><td>No</td><td>No</td></tr>
+  <tr><td>0.51</td><td>1.245</td><td>214</td><td>No</td><td>No</td></tr>
+  <tr><td>0.52</td><td>1.269</td><td>299</td><td>Yes</td><td>No</td></tr>
+  <tr><td>0.53</td><td>1.293</td><td>329</td><td>Yes</td><td>No</td></tr>
+  <tr><td>0.54</td><td>1.318</td><td>334</td><td>Yes</td><td>No</td></tr>
+  <tr><td><strong>0.55</strong></td><td><strong>1.342</strong></td><td><strong>374</strong></td><td><strong>Yes</strong></td><td><strong>Yes</strong></td></tr>
+  <tr><td>0.56</td><td>1.367</td><td>396</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>0.57</td><td>1.391</td><td>397</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>0.58</td><td>1.415</td><td>398</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>0.59</td><td>1.440</td><td>413</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>0.60</td><td>1.464</td><td>440</td><td>Yes</td><td>Yes</td></tr>
+</table>
+</div>
+<p>Piece 2 joins the largest group at 0.52R, and piece 4 joins at <strong>0.55R = 1.342 pc</strong>. At that linking length the merged Hyades is one group of <strong>374 stars</strong>, the largest group in the whole sample, centred 46.4 pc from the Sun, with a median radius of 3.93 pc and a maximum radius of 8.78 pc. I use 0.55R as the chosen linking length from here on.</p>
+<div class="note">
+  <p><strong>This choice is calibrated on the Hyades.</strong> Picking the length at which a known cluster becomes one piece is a reasonable way to set the scale, but it means the Hyades is no longer an independent test at that length. The independent evidence for the Hyades is that it was already the largest group at 0.5R, before any calibration. Also, two groups merge as soon as a single pair of stars links them, so the merging length depends on a few stars and their distance errors.</p>
+</div>
+
+<h2>8. How big can a chance group be?</h2>
+<p>One set of random points is one roll of the dice. At 1.342 pc I repeated the random comparison ten times, with ten different random seeds. The largest random group in each set had 20, 16, 17, 14, 16, 17, 17, 18, 16 and 16 points:</p>
+<ul>
+  <li>smallest 14, median 16.5, <strong>largest 20</strong>.</li>
+</ul>
+<p>I count a real group as above chance only if it is bigger than the largest of the ten, which is a strict test. Two real groups pass:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Group</th><th>Stars</th><th>Distance (pc)</th><th>Typical radius (pc)</th><th>Maximum radius (pc)</th><th>Sky position (RA, Dec)</th></tr>
+  <tr><td>Hyades (merged)</td><td>374</td><td>46.4</td><td>3.93</td><td>8.78</td><td>67.2°, +17.3°</td></tr>
+  <tr><td>Coma Berenices</td><td>37</td><td>85.4</td><td>1.77</td><td>2.67</td><td>185.5°, +26.5°</td></tr>
+</table>
+</div>
+
+<h3>The η Chamaeleontis group</h3>
+<p>At 1.342 pc the η Cha group has 20 stars, exactly equal to the largest random group, so it does not pass: a tie means chance produced a group just as big. It is bigger than the largest random group in 9 of the 10 sets. Because it is so compact, I also compared it at three shorter linking lengths, each again against ten random sets. The group was followed through the star nearest its centre at 0.5R, which is at RA 130.6°, Dec −79.0°, confirming it is the right group.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Linking length (×R)</th><th>Linking length (pc)</th><th>η Cha group: stars</th><th>Random largest: median</th><th>Random largest: largest</th><th>Above chance?</th></tr>
+  <tr><td>0.3</td><td>0.732</td><td>13</td><td>6.0</td><td>7</td><td>Yes</td></tr>
+  <tr><td>0.4</td><td>0.976</td><td>14</td><td>9.0</td><td>10</td><td>Yes</td></tr>
+  <tr><td>0.5</td><td>1.220</td><td>15</td><td>13.5</td><td>19</td><td>No</td></tr>
+  <tr><td>0.55</td><td>1.342</td><td>20</td><td>16.5</td><td>20</td><td>No (a tie)</td></tr>
+</table>
+</div>
+<p>The group stands out clearly at short linking lengths: at 0.3R it has nearly twice as many stars as the largest random group (13 against 7), and at 0.4R 1.4 times as many (14 against 10). It does not stand out at 0.5R or 0.55R. That is what a very compact cluster should do: it grows only from 13 to 20 stars, while the largest random group rises from 7 to 20. A single linking length does not suit clusters of very different densities. The η Cha group was checked at three extra linking lengths, which gives it extra chances to pass, but the margins at short linking lengths are wide, and its position and distance also match the published cluster.</p>
+
+<p>The ten-seed test also changes the picture at 0.5R. There, the largest of ten random groups has 19 stars, so of the groups in section 6 only the three largest (200, 60 and 29 stars) are clearly above chance. The single set of random points used in section 5 had suggested a lower bar of 12.</p>
 
 <h3>Comparison with the published clusters</h3>
 <p>The GCNS paper describes these clusters in Sect. 5.5.</p>
 <ul>
-  <li><strong>Hyades.</strong> The paper places it at about 47 pc, and my largest group is at 47.1 pc. The paper confirms 510 of 515 previously known members. My group is smaller, as expected, for two reasons:
+  <li><strong>Hyades.</strong> The paper places it at about 47 pc, and my merged group is centred at 46.4 pc. The paper confirms 510 of 515 previously known members. My group of 374 is smaller, as expected, for two reasons:
     <ul>
       <li>those members include stars fainter than my M<sub>G</sub> = 15 cut,</li>
-      <li>they extend to about 20 pc from the centre, while a 1.2 pc linking length only picks up the dense core.</li>
+      <li>they extend to about 20 pc from the centre, while my group reaches 8.78 pc, because a linking length of about 1.3 pc only follows the denser inner parts.</li>
     </ul>
     I deliberately did <em>not</em> adjust the linking length to reach about 500 members, because that would be fitting the method to the answer.</li>
-  <li><strong>Coma Berenices.</strong> The paper places it at about 86 pc, and my group 3 is at 85.3 pc. The cluster's sphere of gravitational influence (its tidal radius) is about 7 pc, so my 29 stars, within 2.5 pc of the centre, are its core. The paper confirms 146 known members and adds 15 new ones.</li>
-  <li><strong>η Chamaeleontis.</strong> Group 5 is very probably this young cluster, only about 8 million years old. It has at least 23 known members, centred at RA 130.33°, Dec −78.96°, at about 97–99 pc (arXiv:2106.14531). That matches my group's position and distance. It sits right at the 100 pc edge of my sample, so some of its members may have been cut off.</li>
+  <li><strong>Coma Berenices.</strong> The paper places it at about 86 pc, and my group is at 85.4 pc. The cluster's sphere of gravitational influence (its tidal radius) is about 7 pc, so my 37 stars, all within 2.67 pc of the centre, are its core. The paper confirms 146 known members and adds 15 new ones.</li>
+  <li><strong>η Chamaeleontis.</strong> My group is very probably this young cluster, only about 8 million years old. It has at least 23 known members, centred at RA 130.33°, Dec −78.96°, at about 97–99 pc (arXiv:2106.14531). That matches my group's position (RA 130.6°, Dec −79.0°) and distance (98.6 pc). It sits right at the 100 pc edge of my sample, so some of its members may have been cut off.</li>
 </ul>
 
-<h2>7. Does the result depend on the linking length?</h2>
-<p>To check that the groups aren't an accident of one particular choice, I followed groups 1 and 3 as the linking length changed. Each was tracked through the star nearest its centre.</p>
+<h2>9. Does the result depend on the linking length?</h2>
+<p>To check that the groups aren't an accident of one particular choice, I followed the Hyades and Coma Berenices groups from 0.3R to 0.7R, each tracked through the star nearest its centre.</p>
 <div class="table-wrap">
 <table>
   <tr><th>Linking length (×R)</th><th>Linking length (pc)</th><th>Hyades group: stars</th><th>Groups 2 and 4 joined in?</th><th>Coma Ber group: stars</th></tr>
@@ -197,23 +249,21 @@
   <tr><td>0.7</td><td>1.708</td><td>728</td><td>Yes</td><td>107</td></tr>
 </table>
 </div>
-<p>Both groups exist across the whole range and grow steadily as the linking length increases. Groups 2 and 4 merge into the Hyades group at 0.6R, which supports them being parts of the same cluster that a shorter linking length splits apart. At 0.3R, the star used to track Coma Ber is not yet linked to anything, so that row does not mean the cluster has disappeared.</p>
+<p>Both groups exist across the whole range and grow steadily as the linking length increases. Groups 2 and 4 have joined the Hyades group by 0.6R; the finer scan in section 7 shows that this first happens at 0.55R. At 0.3R, the star used to track Coma Berenices is not yet linked to anything, so that row does not mean the cluster has disappeared.</p>
 
-<h2>8. Limitations</h2>
+<h2>10. Limitations</h2>
 <ul>
   <li><strong>Distances have errors.</strong> For the least precise stars, the distance uncertainty is comparable to the linking length, so a few links will be wrong.</li>
-  <li><strong>The chance level is rough.</strong> It comes from a single set of random points. Different random sets would give slightly different values.</li>
+  <li><strong>The chance level is approximate.</strong> Ten random sets give a better estimate than one, but ten is still a small number. Beating all ten means a group that size turns up by chance in fewer than about 1 in 10 random skies, not a precise probability.</li>
+  <li><strong>Evenly spread random points are a simplified comparison.</strong> Real stars are not spread perfectly evenly even away from clusters, partly because many are in binary and multiple systems: at every linking length tried, real stars have more neighbours on average than random points. So the true chance level is probably somewhat higher than this estimate.</li>
+  <li><strong>One linking length does not suit every cluster.</strong> Compact clusters like η Cha stand out best at short linking lengths, larger ones like the Hyades at longer ones.</li>
   <li><strong>Clusters at the edge are cut off.</strong> Groups near 100 pc, such as η Cha, can lose members outside the sample.</li>
   <li><strong>The sample is not perfectly complete.</strong> It is about 95–99% complete, and a few of the brightest nearby stars are missing.</li>
   <li><strong>Being close is not proof of belonging together.</strong> Some stars in each group may just be passing through. Checking how the stars move is the next step.</li>
 </ul>
 
-<h2>9. Next steps</h2>
-<ol>
-  <li><strong>Find the linking length at which groups 1, 2 and 4 first merge</strong> into one Hyades group, using a finer scan between 0.50R and 0.60R.</li>
-  <li><strong>Make the chance level more reliable</strong> by repeating the random comparison about 10 times with different random points. Then check which real groups, including η Cha, are still clearly above chance.</li>
-  <li><strong>Use how the stars move across the sky (proper motion).</strong> Every star in the catalogue has one, unlike full 3D velocities, which only about a quarter of the sample has. Stars in a cluster move together, so adding proper motion to the network could remove stars that are only passing by.</li>
-</ol>
+<h2>11. Next step</h2>
+<p><strong>Use how the stars move across the sky (proper motion).</strong> Every star in the catalogue has one, unlike full 3D velocities, which only about a quarter of the sample has. Stars in a cluster move together, so plotting the proper motions of the merged Hyades group should show one main clump plus outliers. The outliers are probably stars that are close to the cluster now but not part of it. Adding proper motion to the network could remove them.</p>
 
 <h2>Glossary</h2>
 <dl>
@@ -225,6 +275,7 @@
   <dt>Linking length</dt><dd>The maximum distance at which two stars are joined in the network. Every edge is shorter than this.</dd>
   <dt>Connected component</dt><dd>A set of stars that are all linked to each other through chains of edges: one group.</dd>
   <dt>Giant component</dt><dd>A single group containing most of the stars, which appears when the linking length is too long.</dd>
+  <dt>Chance level</dt><dd>The size of the largest group found in randomly placed points. A real group has to be bigger than this to count as more than chance.</dd>
   <dt>Proper motion</dt><dd>How fast a star appears to move across the sky, measured in milliarcseconds per year.</dd>
   <dt>RA and Dec</dt><dd>Right ascension and declination, the sky's equivalent of longitude and latitude.</dd>
 </dl>
@@ -234,7 +285,7 @@
   <li>Gaia Collaboration et al. 2021, "Gaia Early Data Release 3: The Gaia Catalogue of Nearby Stars", A&amp;A 649, A6. VizieR catalogue J/A+A/649/A6.</li>
   <li>η Chamaeleontis cluster membership and position: arXiv:2106.14531.</li>
 </ul>
-<p class="meta">Method: Python with pandas, NumPy, SciPy (k-d tree and connected components) and Matplotlib. The random comparison uses a fixed random seed (42), so it gives the same result every run.</p>
+<p class="meta">Method: Python with pandas, NumPy, SciPy (k-d tree and connected components) and Matplotlib. The random comparisons use fixed random seeds (42 for the first scan, 0 to 9 for the ten-seed test), so they give the same result every run.</p>
 
 </body>
 </html>
