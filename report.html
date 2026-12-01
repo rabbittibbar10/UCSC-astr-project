@@ -57,7 +57,7 @@
 <body>
 
 <h1>Finding groups of stars with graphs</h1>
-<p class="meta">Charlotte Warren · progress report · 17 November 2026</p>
+<p class="meta">Charlotte Warren · progress report · 1 December 2026</p>
 
 <div class="box">
   <h2>In short</h2>
@@ -69,6 +69,7 @@
     <li><strong>The η Chamaeleontis cluster</strong>, very probably: a small, very compact young cluster at about 99 pc.</li>
   </ul>
   <p>Their distances match the published values. The Hyades and Coma Berenices groups are bigger than the largest group found in any of ten sets of randomly placed points. The η Chamaeleontis group passes that test only at short linking lengths, which is expected for such a compact cluster.</p>
+  <p>Checked star by star, 262 of the 374 stars in my Hyades group are on the published list of Hyades members, and the group contains almost the whole core of the cluster. The stars' motions across the sky show that most of the other 112 are not members: they are passing near the cluster but moving differently. The listed members, by contrast, all move at nearly the same speed, about 24 km/s across the sky.</p>
 </div>
 
 <h2>1. The question</h2>
@@ -251,7 +252,53 @@
 </div>
 <p>Both groups exist across the whole range and grow steadily as the linking length increases. Groups 2 and 4 have joined the Hyades group by 0.6R; the finer scan in section 7 shows that this first happens at 0.55R. At 0.3R, the star used to track Coma Berenices is not yet linked to anything, so that row does not mean the cluster has disappeared.</p>
 
-<h2>10. Limitations</h2>
+<h2>10. Checking the Hyades group star by star</h2>
+<p>So far the groups were named by matching their position and distance with published values. The GCNS paper also published a list of probable members of the Hyades (920 stars) and Coma Berenices (212 stars). Every star in Gaia has a unique ID number, which appears in both that list and my catalogue, so the two can be matched exactly.</p>
+<ul>
+  <li><strong>262 of the 374 stars</strong> in my merged Hyades group are on the published list.</li>
+  <li>Of the 920 published Hyades members, <strong>876 are in my sample</strong>. The graph found 262 of them.</li>
+</ul>
+<p>Where are the published members the graph missed? The list gives each member's distance from the cluster centre:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Published members within…</th><th>In my sample</th><th>Found by the graph</th></tr>
+  <tr><td>5 pc of the centre</td><td>210</td><td>202</td></tr>
+  <tr><td>10 pc of the centre</td><td>423</td><td>262</td></tr>
+  <tr><td>20 pc of the centre</td><td>604</td><td>262</td></tr>
+</table>
+</div>
+<p>The graph finds almost the whole core of the cluster, 202 of the 210 members within 5 pc of the centre, but none of the members further out than its own edge (my group reaches 8.78 pc). Many published members lie more than 20 pc from the centre. These belong to the Hyades' <strong>tidal tails</strong>: stars that have escaped the cluster and are spread out along its path around the Galaxy. They are too thinly spread to be linked by a single short linking length. So the 262 found is not a failure to find the cluster; it shows exactly which part of the cluster this method can see.</p>
+
+<h2>11. Do the Hyades stars move together?</h2>
+<p>Being close together now does not prove that stars belong together. Members of a real cluster also share the same motion through space. Gaia measures each star's <strong>proper motion</strong>: how fast it appears to move across the sky, in milliarcseconds per year (mas/yr), split into an east–west part and a north–south part.</p>
+<figure>
+  <img src="hyades_proper_motion.png" alt="Scatter plot of proper motion in declination against proper motion in right ascension for the 374 stars of the merged Hyades group. Stars on the published member list form a tight clump; stars not on the list are scattered widely.">
+  <figcaption><strong>Figure 4.</strong> Proper motions of the 374 stars in the merged Hyades group. Orange circles: the 262 stars on the published member list. Blue squares: the 112 stars that are not on the list.</figcaption>
+</figure>
+<ul>
+  <li><strong>The listed members move together.</strong> They form one tight clump, centred near 104.8 mas/yr east–west and −30.1 mas/yr north–south (the median of the whole group).</li>
+  <li><strong>Most of the unlisted stars do not.</strong> The typical listed star sits 14.1 mas/yr from the centre of the clump; the typical unlisted star sits 67.1 mas/yr away. Almost all the scattered stars are unlisted ones. They are near the Hyades now but moving in quite different directions, so they are ordinary stars passing through.</li>
+  <li><strong>A few unlisted stars sit inside the clump.</strong> They move with the cluster and may be members the published list missed.</li>
+</ul>
+<p>One caution: published member lists are usually chosen using how stars move as well as where they are, so this agreement is a consistency check rather than a fully independent test.</p>
+<figure>
+  <img src="hyades_vs_sample_proper_motion.png" alt="Scatter plot of proper motions for all 288,233 sample stars in grey, forming a broad cloud, with the merged Hyades in orange forming a small dense knot.">
+  <figcaption><strong>Figure 5.</strong> Proper motions of every star in the sample (grey) with the merged Hyades on top (orange). The axes run from −400 to +400 mas/yr; 5,267 of the 288,233 stars lie outside this range.</figcaption>
+</figure>
+<p>Against all the stars in the sample, the Hyades members form a small, dense knot within a broad cloud of field stars, well away from the cloud's centre. The cluster really does move differently from the stars around it.</p>
+<h3>Why the clump has some width</h3>
+<p>Even stars moving at exactly the same speed have different proper motions if they are at different distances: a nearer star appears to move faster across the sky. A star's speed across the sky, in km/s, is 4.74 × its proper motion (in arcseconds per year) × its distance (in pc). The Hyades members lie between 41.1 and 51.7 pc from the Sun, so this effect should be visible.</p>
+<p>To test it, I split the 262 listed members at their median distance (46.7 pc) into a nearer and a farther half:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Half</th><th>Stars</th><th>Median distance (pc)</th><th>Median proper motion (mas/yr)</th><th>Median speed across the sky (km/s)</th></tr>
+  <tr><td>Nearer</td><td>131</td><td>45.4</td><td>115.5</td><td>24.6</td></tr>
+  <tr><td>Farther</td><td>131</td><td>48.2</td><td>105.8</td><td>24.0</td></tr>
+</table>
+</div>
+<p>The nearer stars appear to move faster across the sky, but both halves move at almost the same real speed. So the members share one motion, and most of the spread in their proper motions comes from their different distances, which is what a real cluster seen in depth should show. The small remaining difference fits a second effect: the cluster covers a large patch of sky, and the same motion looks slightly different from different directions. Two limits: this compares the middle values of two halves rather than every star, and it uses only the motion across the sky, not the motion towards or away from us.</p>
+
+<h2>12. Limitations</h2>
 <ul>
   <li><strong>Distances have errors.</strong> For the least precise stars, the distance uncertainty is comparable to the linking length, so a few links will be wrong.</li>
   <li><strong>The chance level is approximate.</strong> Ten random sets give a better estimate than one, but ten is still a small number. Beating all ten means a group that size turns up by chance in fewer than about 1 in 10 random skies, not a precise probability.</li>
@@ -259,11 +306,15 @@
   <li><strong>One linking length does not suit every cluster.</strong> Compact clusters like η Cha stand out best at short linking lengths, larger ones like the Hyades at longer ones.</li>
   <li><strong>Clusters at the edge are cut off.</strong> Groups near 100 pc, such as η Cha, can lose members outside the sample.</li>
   <li><strong>The sample is not perfectly complete.</strong> It is about 95–99% complete, and a few of the brightest nearby stars are missing.</li>
-  <li><strong>Being close is not proof of belonging together.</strong> Some stars in each group may just be passing through. Checking how the stars move is the next step.</li>
+  <li><strong>Being close is not proof of belonging together.</strong> Section 11 shows that many of the stars in my Hyades group that are not on the published list are passing through rather than members. The network itself, which uses positions only, cannot tell them apart.</li>
+  <li><strong>A single short linking length misses the outskirts.</strong> The graph finds the core of the Hyades but none of its more spread-out members or its tidal tails (section 10).</li>
 </ul>
 
-<h2>11. Next step</h2>
-<p><strong>Use how the stars move across the sky (proper motion).</strong> Every star in the catalogue has one, unlike full 3D velocities, which only about a quarter of the sample has. Stars in a cluster move together, so plotting the proper motions of the merged Hyades group should show one main clump plus outliers. The outliers are probably stars that are close to the cluster now but not part of it. Adding proper motion to the network could remove them.</p>
+<h2>13. Next steps</h2>
+<ul>
+  <li><strong>Add motion to the network.</strong> Join two stars only if they are close in space <em>and</em> moving in a similar way. This should remove most of the stars that are just passing through.</li>
+  <li><strong>Look for the tidal tails.</strong> The published list shows that the Hyades' escaped stars are in my sample, but too spread out for a short linking length. Using motion as well as position may let the network follow these thinner structures.</li>
+</ul>
 
 <h2>Glossary</h2>
 <dl>
@@ -276,16 +327,19 @@
   <dt>Connected component</dt><dd>A set of stars that are all linked to each other through chains of edges: one group.</dd>
   <dt>Giant component</dt><dd>A single group containing most of the stars, which appears when the linking length is too long.</dd>
   <dt>Chance level</dt><dd>The size of the largest group found in randomly placed points. A real group has to be bigger than this to count as more than chance.</dd>
-  <dt>Proper motion</dt><dd>How fast a star appears to move across the sky, measured in milliarcseconds per year.</dd>
+  <dt>Proper motion</dt><dd>How fast a star appears to move across the sky, measured in milliarcseconds per year (mas/yr). For the same speed, a nearer star has a larger proper motion.</dd>
+  <dt>Field star</dt><dd>An ordinary star that is not a member of any cluster.</dd>
+  <dt>Tidal tails</dt><dd>Streams of stars that have escaped a cluster, pulled out by the Galaxy's gravity and spread along the cluster's path.</dd>
   <dt>RA and Dec</dt><dd>Right ascension and declination, the sky's equivalent of longitude and latitude.</dd>
 </dl>
 
 <h2>References</h2>
 <ul class="refs">
   <li>Gaia Collaboration et al. 2021, "Gaia Early Data Release 3: The Gaia Catalogue of Nearby Stars", A&amp;A 649, A6. VizieR catalogue J/A+A/649/A6.</li>
+  <li>Published Hyades and Coma Berenices members: Gaia Collaboration et al. 2021, VizieR table J/A+A/649/A6/hyacomb.</li>
   <li>η Chamaeleontis cluster membership and position: arXiv:2106.14531.</li>
 </ul>
-<p class="meta">Method: Python with pandas, NumPy, SciPy (k-d tree and connected components) and Matplotlib. The random comparisons use fixed random seeds (42 for the first scan, 0 to 9 for the ten-seed test), so they give the same result every run.</p>
+<p class="meta">Method: Python with pandas, NumPy, SciPy (k-d tree and connected components) and Matplotlib, in two Jupyter notebooks: <code>main.ipynb</code> (sections 2–7 and 10) and <code>part2.ipynb</code> (sections 8 and 11), which reruns the first before continuing. The random comparisons use fixed random seeds (42 for the first scan, 0 to 9 for the ten-seed test), so they give the same result every run.</p>
 
 </body>
 </html>
