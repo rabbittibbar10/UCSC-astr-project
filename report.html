@@ -57,7 +57,7 @@
 <body>
 
 <h1>Finding groups of stars with graphs</h1>
-<p class="meta">Charlotte Warren · progress report · 1 December 2026</p>
+<p class="meta">Charlotte Warren · progress report · 2 December 2026</p>
 
 <div class="box">
   <h2>In short</h2>
@@ -70,6 +70,8 @@
   </ul>
   <p>Their distances match the published values. The Hyades and Coma Berenices groups are bigger than the largest group found in any of ten sets of randomly placed points. The η Chamaeleontis group passes that test only at short linking lengths, which is expected for such a compact cluster.</p>
   <p>Checked star by star, 262 of the 374 stars in my Hyades group are on the published list of Hyades members, and the group contains almost the whole core of the cluster. The stars' motions across the sky show that most of the other 112 are not members: they are passing near the cluster but moving differently. The listed members, by contrast, all move at nearly the same speed, about 24 km/s across the sky.</p>
+  <p>Finally, I added motion to the network: two stars are joined only if they are close in space <em>and</em> move alike across the sky. This "5D" network keeps 260 of the 374 Hyades stars and drops all the widely scattered stars that were just passing through. Compared with networks in which the stars' motions are shuffled at random, the Hyades, Coma Berenices and η Chamaeleontis groups all move together more than chance would produce, and η Chamaeleontis now passes the chance test at the main linking length.</p>
+  <p>Using motion also lets the Hyades group grow to 864 stars at a longer linking length before everything merges into one giant group, and it then reaches 26 of the 272 published members in the cluster's tidal tails: the start of a stream search, though only a small part of the tails so far.</p>
 </div>
 
 <h2>1. The question</h2>
@@ -298,7 +300,73 @@
 </div>
 <p>The nearer stars appear to move faster across the sky, but both halves move at almost the same real speed. So the members share one motion, and most of the spread in their proper motions comes from their different distances, which is what a real cluster seen in depth should show. The small remaining difference fits a second effect: the cluster covers a large patch of sky, and the same motion looks slightly different from different directions. Two limits: this compares the middle values of two halves rather than every star, and it uses only the motion across the sky, not the motion towards or away from us.</p>
 
-<h2>12. Limitations</h2>
+<h2>12. Adding motion: the 5D network</h2>
+<p>The network so far joins stars only by where they are. A natural improvement is to join two stars only if they are close in space <strong>and</strong> move alike. I used the same linking length as before (0.55R = 1.342 pc) and added a second rule: the two stars' speeds across the sky must differ by less than a <strong>motion limit</strong>. Each star then has five numbers (three for position, two for motion), so I call this the <strong>5D network</strong>.</p>
+<p>Motion is compared in km/s, not in mas/yr. Section 11 showed why: proper motion depends on distance, but the speed across the sky (4.74 × proper motion × distance) does not. The motion towards or away from us is not used, because most stars do not have it measured.</p>
+
+<h3>Choosing the motion limit</h3>
+<p>Within the 374-star Hyades group, the typical star's speed differs from the group's median by 3.30 km/s; for the 10% of stars that differ most, the difference is 23.28 km/s or more. That large value comes from the field stars passing through. A first try at 5 km/s, just above the typical difference between two members (about 1.4 × 3.3 km/s), split the Hyades back into pieces: the pieces of the cluster are joined through only a few pairs of stars (section 7), and the motion limit removed some of those links. I therefore scanned the motion limit:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Motion limit (km/s)</th><th>Hyades group: stars</th><th>Piece 2 joined?</th></tr>
+  <tr><td>3</td><td>1</td><td>No</td></tr>
+  <tr><td>5</td><td>226</td><td>No</td></tr>
+  <tr><td><strong>8</strong></td><td><strong>260</strong></td><td><strong>Yes</strong></td></tr>
+  <tr><td>10</td><td>261</td><td>Yes</td></tr>
+  <tr><td>15</td><td>275</td><td>Yes</td></tr>
+  <tr><td>20</td><td>283</td><td>Yes</td></tr>
+</table>
+</div>
+<p>I chose the motion limit as the smallest value at which the main Hyades pieces stay joined (<strong>8 km/s</strong>). The group's size levels off there (260 stars at 8 km/s, 261 at 10) and grows again at larger limits, as stars with increasingly different motions are let back in. This is the same rule I used for the linking length.</p>
+<p>Two notes on the table. At 3 km/s the Hyades "group" has only 1 star because the star used to follow the cluster has lost all its links at that limit, not because the cluster has vanished. And the star used to follow piece 4 had no links at <em>any</em> limit up to 20 km/s, so it could not be used to follow that piece. Counting piece 4's stars directly instead, 9 of its 19 stars are in the 5D Hyades group at 8 km/s.</p>
+
+<h3>The Hyades in the 5D network</h3>
+<figure>
+  <img src="hyades_5d_kept_dropped.png" alt="Scatter plot of proper motions for the 374 stars of the merged Hyades group. The 260 stars kept by the 5D network are filled dots in the central clump; the 114 dropped stars are crosses, including all the widely scattered stars.">
+  <figcaption><strong>Figure 6.</strong> Proper motions of the 374 stars in the merged Hyades group. Filled orange dots: the 260 stars that stay in the Hyades group in the 5D network (motion limit 8 km/s). Blue crosses: the 114 stars that drop out.</figcaption>
+</figure>
+<p>At 8 km/s, 260 of the 374 stars stay and 114 drop out. All of the widely scattered stars, the ones moving quite differently from the cluster, drop out, which is what the motion rule is for. Some dropped stars still sit inside the clump: part of piece 4 is among them, and the 16-star group in the next table, which lies right next to the Hyades, is probably another piece of the cluster that the motion limit has split off (this was not checked star by star).</p>
+<p>Comparing with the published member list shows what the motion rule gains and loses. In the 5D group, 216 of the 260 stars are published members (83%), against 262 of 374 (70%) in the position-only group. Because the 5D group is part of the position-only group, the counts can be subtracted: the motion rule removed 68 of the 112 stars that are not on the list, but it also dropped 46 published members, most likely those in the pieces it split off.</p>
+
+<h3>Is the 5D grouping more than chance?</h3>
+<p>The random points in section 8 tested whether stars are closer together than chance. The 5D network adds a different question: do neighbouring stars move alike more often than chance? To test it, I kept every star's real position but gave it the motion of a random other star, rebuilt the 5D network, and recorded its largest group. Repeated with ten random shuffles, the largest group had 5, 5, 4, 5, 4, 4, 7, 6, 8 and 11 stars, so the chance level is <strong>11</strong>. Four real 5D groups are bigger:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Group</th><th>Stars</th><th>Distance (pc)</th><th>Sky position (RA, Dec)</th></tr>
+  <tr><td>Hyades</td><td>260</td><td>46.4</td><td>66.8°, +16.4°</td></tr>
+  <tr><td>Coma Berenices</td><td>34</td><td>85.6</td><td>185.5°, +26.5°</td></tr>
+  <tr><td>Unnamed, next to the Hyades</td><td>16</td><td>49.0</td><td>71.6°, +15.5°</td></tr>
+  <tr><td>η Chamaeleontis</td><td>15</td><td>98.6</td><td>130.6°, −79.0°</td></tr>
+</table>
+</div>
+<ul>
+  <li><strong>Coma Berenices</strong> keeps 34 of its 37 stars, so almost all of its members move alike.</li>
+  <li><strong>η Chamaeleontis now passes</strong> at the main linking length, which it did not in section 8 (a tie, 20 against 20). The two tests ask different questions: section 8 asked whether its stars are closer together than random points; this test asks whether neighbouring stars move alike more often than chance. Its high southern position (Dec −79°) slightly works against it here, because near the pole the east–west and north–south directions turn quickly across the sky, so neighbours' measured speeds differ a little more than their real motions do.</li>
+</ul>
+<p>As with the random points, beating all ten shuffles means a group that size turns up by chance in fewer than about 1 in 10 trials, not a precise probability.</p>
+
+<h2>13. Following the Hyades outwards: a stream search</h2>
+<p>Section 10 showed that the position-only network finds the core of the Hyades but none of its published members beyond its own edge, including the stars in its tidal tails. Those stars are too thinly spread to be linked at 0.55R, and simply using a longer linking length does not help in 3D, because the giant component appears between 0.8R and 0.9R. The 5D network removes most links between stars that move differently, so it might allow longer linking lengths before everything merges. I kept the motion limit at 8 km/s and rebuilt the 5D network at longer linking lengths:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Linking length (×R)</th><th>Hyades group: stars</th><th>Largest group</th><th>Published members in the group</th><th>Share on the list</th><th>Published members more than 20 pc from the centre</th></tr>
+  <tr><td>0.55</td><td>260</td><td>260</td><td>216</td><td>83%</td><td>0</td></tr>
+  <tr><td>0.7</td><td>404</td><td>404</td><td>329</td><td>81%</td><td>0</td></tr>
+  <tr><td>1.0</td><td>575</td><td>575</td><td>451</td><td>78%</td><td>0</td></tr>
+  <tr><td>1.2</td><td>674</td><td>674</td><td>512</td><td>76%</td><td>0</td></tr>
+  <tr><td>1.5</td><td>864</td><td>864</td><td>564</td><td>65%</td><td>26</td></tr>
+  <tr><td>2.0</td><td>41,064</td><td>41,064</td><td>–</td><td>–</td><td>–</td></tr>
+</table>
+</div>
+<ul>
+  <li><strong>The Hyades stays a separate group much longer.</strong> It is the largest group in the sample at every length up to 1.5R, growing to 864 stars. In 5D the giant component only appears between 1.5R and 2.0R (41,064 stars at 2.0R), instead of between 0.8R and 0.9R. At 2.0R the member counts are left out, because the "Hyades group" there is the giant component.</li>
+  <li><strong>It starts to reach the tidal tails.</strong> Of the 272 published members in my sample that lie more than 20 pc from the cluster centre, 26 are in the group at 1.5R. None are at shorter lengths.</li>
+  <li><strong>But it also picks up more stars that are not on the list.</strong> The share of published members falls steadily as the group grows, from 83% at 0.55R to 65% at 1.5R, most steeply between 1.2R and 1.5R.</li>
+</ul>
+<p><strong>Is a group of 864 stars more than chance?</strong> I repeated the shuffle check at 1.5R. The largest group in the ten shuffles had between 208 and 313 stars, so the real group of 864 is far above chance. But chance groups this large also show that, at this length, a few hundred stars can be linked up just by coincidences in their motion. Some of the group's outer stars are therefore probably chance attachments, which fits the falling share of published members. Not every unlisted star is a chance attachment, though: some may be members the published list missed, especially in the tails. And because published member lists are usually chosen using motion as well as position, agreement with the list is a consistency check rather than a fully independent test.</p>
+<p>In short, adding motion lets the network use linking lengths up to 1.5R before everything merges, against below 0.9R with positions alone. That reaches the start of the tidal tails, but only a small part of them, and at the cost of more chance attachments.</p>
+
+<h2>14. Limitations</h2>
 <ul>
   <li><strong>Distances have errors.</strong> For the least precise stars, the distance uncertainty is comparable to the linking length, so a few links will be wrong.</li>
   <li><strong>The chance level is approximate.</strong> Ten random sets give a better estimate than one, but ten is still a small number. Beating all ten means a group that size turns up by chance in fewer than about 1 in 10 random skies, not a precise probability.</li>
@@ -306,14 +374,17 @@
   <li><strong>One linking length does not suit every cluster.</strong> Compact clusters like η Cha stand out best at short linking lengths, larger ones like the Hyades at longer ones.</li>
   <li><strong>Clusters at the edge are cut off.</strong> Groups near 100 pc, such as η Cha, can lose members outside the sample.</li>
   <li><strong>The sample is not perfectly complete.</strong> It is about 95–99% complete, and a few of the brightest nearby stars are missing.</li>
-  <li><strong>Being close is not proof of belonging together.</strong> Section 11 shows that many of the stars in my Hyades group that are not on the published list are passing through rather than members. The network itself, which uses positions only, cannot tell them apart.</li>
+  <li><strong>Being close is not proof of belonging together.</strong> Section 11 shows that many of the stars in my Hyades group that are not on the published list are passing through rather than members. The position-only network cannot tell them apart; the 5D network (section 12) removes the ones moving very differently.</li>
   <li><strong>A single short linking length misses the outskirts.</strong> The graph finds the core of the Hyades but none of its more spread-out members or its tidal tails (section 10).</li>
+  <li><strong>The motion limit is a choice.</strong> 8 km/s follows the same rule as the linking length, but the scan only tried six values, and the result depends on a few links between the pieces of the Hyades.</li>
+  <li><strong>The 5D network uses only part of each star's motion.</strong> The motion towards or away from us is not used, and near the celestial poles the way the motion is split into east–west and north–south parts makes neighbours look slightly less alike than they are.</li>
+  <li><strong>The stream search reaches only the start of the tidal tails.</strong> At 1.5R the group contains 26 of the 272 published members more than 20 pc from the centre, and at that length a growing share of the group is not on the published list.</li>
 </ul>
 
-<h2>13. Next steps</h2>
+<h2>15. Next steps</h2>
 <ul>
-  <li><strong>Add motion to the network.</strong> Join two stars only if they are close in space <em>and</em> moving in a similar way. This should remove most of the stars that are just passing through.</li>
-  <li><strong>Look for the tidal tails.</strong> The published list shows that the Hyades' escaped stars are in my sample, but too spread out for a short linking length. Using motion as well as position may let the network follow these thinner structures.</li>
+  <li><strong>Check the 16-star group star by star.</strong> It lies right next to the Hyades and is probably a piece of the cluster split off by the motion limit; matching its stars against the published member list would settle this.</li>
+  <li><strong>Follow the tidal tails further.</strong> Everything merges between 1.5R and 2.0R, so a finer scan in that range, or a stricter motion limit at long linking lengths, may reach more of the tails without letting in so many unrelated stars.</li>
 </ul>
 
 <h2>Glossary</h2>
@@ -330,6 +401,9 @@
   <dt>Proper motion</dt><dd>How fast a star appears to move across the sky, measured in milliarcseconds per year (mas/yr). For the same speed, a nearer star has a larger proper motion.</dd>
   <dt>Field star</dt><dd>An ordinary star that is not a member of any cluster.</dd>
   <dt>Tidal tails</dt><dd>Streams of stars that have escaped a cluster, pulled out by the Galaxy's gravity and spread along the cluster's path.</dd>
+  <dt>5D network</dt><dd>A network in which two stars are joined only if they are close in space (three numbers) and move alike across the sky (two numbers).</dd>
+  <dt>Motion limit</dt><dd>The largest difference in speed across the sky, in km/s, at which two neighbouring stars are still joined in the 5D network.</dd>
+  <dt>Shuffle check</dt><dd>A chance test for the 5D network: every star keeps its position but is given the motion of a random other star, so any real link between position and motion is broken.</dd>
   <dt>RA and Dec</dt><dd>Right ascension and declination, the sky's equivalent of longitude and latitude.</dd>
 </dl>
 
@@ -339,7 +413,7 @@
   <li>Published Hyades and Coma Berenices members: Gaia Collaboration et al. 2021, VizieR table J/A+A/649/A6/hyacomb.</li>
   <li>η Chamaeleontis cluster membership and position: arXiv:2106.14531.</li>
 </ul>
-<p class="meta">Method: Python with pandas, NumPy, SciPy (k-d tree and connected components) and Matplotlib, in two Jupyter notebooks: <code>main.ipynb</code> (sections 2–7 and 10) and <code>part2.ipynb</code> (sections 8 and 11), which reruns the first before continuing. The random comparisons use fixed random seeds (42 for the first scan, 0 to 9 for the ten-seed test), so they give the same result every run.</p>
+<p class="meta">Method: Python with pandas, NumPy, SciPy (k-d tree and connected components) and Matplotlib, in two Jupyter notebooks: <code>main.ipynb</code> (sections 2–7 and 10) and <code>part2.ipynb</code> (sections 8, 11, 12 and 13), which reruns the first before continuing. The random comparisons use fixed random seeds (42 for the first scan, 0 to 9 for the ten-seed test and for the ten shuffles), so they give the same result every run.</p>
 
 </body>
 </html>
