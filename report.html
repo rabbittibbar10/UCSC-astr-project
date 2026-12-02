@@ -127,7 +127,7 @@
 <p>The two methods differ only by a fixed geometric factor (their ratio is 1.241), so they describe the same thing. I use the cube value, <strong>R = 2.440 pc</strong>, as the reference scale.</p>
 
 <h2>5. Turning stars into a network</h2>
-<p>Each star is a point, or <strong>node</strong>. Two stars are joined by a line, or <strong>edge</strong>, if they are closer than a chosen distance called the <strong>linking length</strong>. A group of stars connected through chains of edges is called a <strong>connected component</strong>. Astronomers call this method <strong>friends-of-friends</strong>: your friends' friends are in your group too.</p>
+<p>Each star is a point, or <strong>node</strong>. Two stars are joined by a line, or <strong>edge</strong>, if they are closer than a chosen distance called the <strong>linking length</strong>. A group of stars connected through chains of edges is called a <strong>connected component</strong>. Astronomers call this method <strong>friends-of-friends</strong>: your friends' friends are in your group too. Figure 4, in section 7, shows what such a network looks like for the Hyades.</p>
 
 <div class="note">
   <p><strong>The key choice is the linking length.</strong> If it is too short, nothing links up. If it is too long, almost every star joins one enormous group, called the <strong>giant component</strong>, and real clusters disappear inside it.</p>
@@ -194,6 +194,11 @@
 </table>
 </div>
 <p>Piece 2 joins the largest group at 0.52R, and piece 4 joins at <strong>0.55R = 1.342 pc</strong>. At that linking length the merged Hyades is one group of <strong>374 stars</strong>, the largest group in the whole sample, centred 46.4 pc from the Sun, with a median radius of 3.93 pc and a maximum radius of 8.78 pc. I use 0.55R as the chosen linking length from here on.</p>
+<figure>
+  <img src="fig_hyades_graph_3d.png" alt="The 374 stars of the merged Hyades group drawn as a network seen from above: blue dots for stars, joined by thin grey lines, densely tangled in the centre and sparser towards the edges.">
+  <figcaption><strong>Figure 4.</strong> The merged Hyades group drawn as a network, seen from above (x across, y up, in pc). Each blue dot is a star (a node), and each grey line (an edge) joins two stars closer than the linking length of 1.342 pc: 374 stars and 1,484 edges. The third coordinate, z, is not shown, so stars that look close in the drawing can be far apart in depth.</figcaption>
+</figure>
+<p>Figure 4 shows what "one connected group" means: any star can be reached from any other by hopping along edges, even though most pairs of stars are not joined directly. The core is a dense tangle of edges, while the outskirts are sparser clumps, some of which hang on to the rest by only a few edges. That is why the pieces of the Hyades only joined up at 0.55R.</p>
 <div class="note">
   <p><strong>This choice is calibrated on the Hyades.</strong> Picking the length at which a known cluster becomes one piece is a reasonable way to set the scale, but it means the Hyades is no longer an independent test at that length. The independent evidence for the Hyades is that it was already the largest group at 0.5R, before any calibration. Also, two groups merge as soon as a single pair of stars links them, so the merging length depends on a few stars and their distance errors.</p>
 </div>
@@ -269,13 +274,13 @@
   <tr><td>20 pc of the centre</td><td>604</td><td>262</td></tr>
 </table>
 </div>
-<p>The graph finds almost the whole core of the cluster, 202 of the 210 members within 5 pc of the centre, but none of the members further out than its own edge (my group reaches 8.78 pc). Many published members lie more than 20 pc from the centre. These belong to the Hyades' <strong>tidal tails</strong>: stars that have escaped the cluster and are spread out along its path around the Galaxy. They are too thinly spread to be linked by a single short linking length. So the 262 found is not a failure to find the cluster; it shows exactly which part of the cluster this method can see.</p>
+<p>The graph finds almost the whole core of the cluster, 202 of the 210 members within 5 pc of the centre, but none of the members more than 10 pc from the centre: all 262 stars it found lie within 10 pc. Many published members lie more than 20 pc from the centre. These belong to the Hyades' <strong>tidal tails</strong>: stars that have escaped the cluster and are spread out along its path around the Galaxy. They are too thinly spread to be linked by a single short linking length. So the 262 found is not a failure to find the cluster; it shows exactly which part of the cluster this method can see.</p>
 
 <h2>11. Do the Hyades stars move together?</h2>
 <p>Being close together now does not prove that stars belong together. Members of a real cluster also share the same motion through space. Gaia measures each star's <strong>proper motion</strong>: how fast it appears to move across the sky, in milliarcseconds per year (mas/yr), split into an east–west part and a north–south part.</p>
 <figure>
   <img src="hyades_proper_motion.png" alt="Scatter plot of proper motion in declination against proper motion in right ascension for the 374 stars of the merged Hyades group. Stars on the published member list form a tight clump; stars not on the list are scattered widely.">
-  <figcaption><strong>Figure 4.</strong> Proper motions of the 374 stars in the merged Hyades group. Orange circles: the 262 stars on the published member list. Blue squares: the 112 stars that are not on the list.</figcaption>
+  <figcaption><strong>Figure 5.</strong> Proper motions of the 374 stars in the merged Hyades group. Orange circles: the 262 stars on the published member list. Blue squares: the 112 stars that are not on the list.</figcaption>
 </figure>
 <ul>
   <li><strong>The listed members move together.</strong> They form one tight clump, centred near 104.8 mas/yr east–west and −30.1 mas/yr north–south (the median of the whole group).</li>
@@ -285,7 +290,7 @@
 <p>One caution: published member lists are usually chosen using how stars move as well as where they are, so this agreement is a consistency check rather than a fully independent test.</p>
 <figure>
   <img src="hyades_vs_sample_proper_motion.png" alt="Scatter plot of proper motions for all 288,233 sample stars in grey, forming a broad cloud, with the merged Hyades in orange forming a small dense knot.">
-  <figcaption><strong>Figure 5.</strong> Proper motions of every star in the sample (grey) with the merged Hyades on top (orange). The axes run from −400 to +400 mas/yr; 5,267 of the 288,233 stars lie outside this range.</figcaption>
+  <figcaption><strong>Figure 6.</strong> Proper motions of every star in the sample (grey) with the merged Hyades on top (orange). The axes run from −400 to +400 mas/yr; 5,267 of the 288,233 stars lie outside this range.</figcaption>
 </figure>
 <p>Against all the stars in the sample, the Hyades members form a small, dense knot within a broad cloud of field stars, well away from the cloud's centre. The cluster really does move differently from the stars around it.</p>
 <h3>Why the clump has some width</h3>
@@ -323,10 +328,15 @@
 <h3>The Hyades in the 5D network</h3>
 <figure>
   <img src="hyades_5d_kept_dropped.png" alt="Scatter plot of proper motions for the 374 stars of the merged Hyades group. The 260 stars kept by the 5D network are filled dots in the central clump; the 114 dropped stars are crosses, including all the widely scattered stars.">
-  <figcaption><strong>Figure 6.</strong> Proper motions of the 374 stars in the merged Hyades group. Filled orange dots: the 260 stars that stay in the Hyades group in the 5D network (motion limit 8 km/s). Blue crosses: the 114 stars that drop out.</figcaption>
+  <figcaption><strong>Figure 7.</strong> Proper motions of the 374 stars in the merged Hyades group. Filled orange dots: the 260 stars that stay in the Hyades group in the 5D network (motion limit 8 km/s). Blue crosses: the 114 stars that drop out.</figcaption>
 </figure>
 <p>At 8 km/s, 260 of the 374 stars stay and 114 drop out. All of the widely scattered stars, the ones moving quite differently from the cluster, drop out, which is what the motion rule is for. Some dropped stars still sit inside the clump: part of piece 4 is among them, and the 16-star group in the next table, which lies right next to the Hyades, is probably another piece of the cluster that the motion limit has split off (this was not checked star by star).</p>
 <p>Comparing with the published member list shows what the motion rule gains and loses. In the 5D group, 216 of the 260 stars are published members (83%), against 262 of 374 (70%) in the position-only group. Because the 5D group is part of the position-only group, the counts can be subtracted: the motion rule removed 68 of the 112 stars that are not on the list, but it also dropped 46 published members, most likely those in the pieces it split off.</p>
+<figure>
+  <img src="fig_hyades_graph_5d.png" alt="The network of Figure 4 with the motion rule: grey lines for kept edges, orange dashed lines for removed edges, blue dots for stars still in the Hyades group and orange crosses for dropped stars, mostly in the outskirts.">
+  <figcaption><strong>Figure 8.</strong> The same network as Figure 4, with the motion rule. Grey lines: the 1,217 edges that are kept. Orange dashed lines: the 267 edges removed because the two stars' speeds across the sky differ by 8 km/s or more. Blue dots: the 260 stars still in the Hyades group. Orange crosses: the 114 stars that drop out. As in Figure 4, z is not shown.</figcaption>
+</figure>
+<p>Figure 8 shows where the motion rule cuts. The dense core keeps most of its edges, and most removed edges and dropped stars are in the sparser outskirts. Some dropped stars are still joined to each other by kept edges: they have split off as a piece, because the few edges that linked them to the rest were removed. This is the splitting seen in the motion-limit scan.</p>
 
 <h3>Is the 5D grouping more than chance?</h3>
 <p>The random points in section 8 tested whether stars are closer together than chance. The 5D network adds a different question: do neighbouring stars move alike more often than chance? To test it, I kept every star's real position but gave it the motion of a random other star, rebuilt the 5D network, and recorded its largest group. Repeated with ten random shuffles, the largest group had 5, 5, 4, 5, 4, 4, 7, 6, 8 and 11 stars, so the chance level is <strong>11</strong>. Four real 5D groups are bigger:</p>
@@ -346,7 +356,7 @@
 <p>As with the random points, beating all ten shuffles means a group that size turns up by chance in fewer than about 1 in 10 trials, not a precise probability.</p>
 
 <h2>13. Following the Hyades outwards: a stream search</h2>
-<p>Section 10 showed that the position-only network finds the core of the Hyades but none of its published members beyond its own edge, including the stars in its tidal tails. Those stars are too thinly spread to be linked at 0.55R, and simply using a longer linking length does not help in 3D, because the giant component appears between 0.8R and 0.9R. The 5D network removes most links between stars that move differently, so it might allow longer linking lengths before everything merges. I kept the motion limit at 8 km/s and rebuilt the 5D network at longer linking lengths:</p>
+<p>Section 10 showed that the position-only network finds the core of the Hyades but none of its published members more than 10 pc from the centre, including the stars in its tidal tails. Those stars are too thinly spread to be linked at 0.55R, and simply using a longer linking length does not help in 3D, because the giant component appears between 0.8R and 0.9R. The 5D network removes most links between stars that move differently, so it might allow longer linking lengths before everything merges. I kept the motion limit at 8 km/s and rebuilt the 5D network at longer linking lengths:</p>
 <div class="table-wrap">
 <table>
   <tr><th>Linking length (×R)</th><th>Hyades group: stars</th><th>Largest group</th><th>Published members in the group</th><th>Share on the list</th><th>Published members more than 20 pc from the centre</th></tr>
@@ -364,6 +374,15 @@
   <li><strong>But it also picks up more stars that are not on the list.</strong> The share of published members falls steadily as the group grows, from 83% at 0.55R to 65% at 1.5R, most steeply between 1.2R and 1.5R.</li>
 </ul>
 <p><strong>Is a group of 864 stars more than chance?</strong> I repeated the shuffle check at 1.5R. The largest group in the ten shuffles had between 208 and 313 stars, so the real group of 864 is far above chance. But chance groups this large also show that, at this length, a few hundred stars can be linked up just by coincidences in their motion. Some of the group's outer stars are therefore probably chance attachments, which fits the falling share of published members. Not every unlisted star is a chance attachment, though: some may be members the published list missed, especially in the tails. And because published member lists are usually chosen using motion as well as position, agreement with the list is a consistency check rather than a fully independent test.</p>
+<figure>
+  <img src="fig_tails.png" alt="Map of the 100 pc sample seen from above, with the Sun at the centre: the 5D Hyades group at 1.5R as a blue cluster, published tail members as grey circles forming two long arms on opposite sides of the cluster, and the 26 tail members found by the network as orange stars near the start of both arms.">
+  <figcaption><strong>Figure 9.</strong> The whole sample seen from above (x across, y up, in pc). The Sun is the black + and the dotted circle marks the 100 pc edge of the sample. Blue dots: the 864 stars of the 5D Hyades group at 1.5R. Grey circles: the 272 published Hyades members in my sample that lie more than 20 pc from the cluster centre. Orange stars: the 26 of those that are in the group.</figcaption>
+</figure>
+<p>Figure 9 shows how far the network gets. The published tail members form two long arms on opposite sides of the cluster: one runs towards the top of the map, reaching almost to the edge of the sample (so it may continue beyond it), and the other runs towards the bottom left. The network reaches the start of both tails, but follows neither of them outwards. There are two reasons:</p>
+<ul>
+  <li><strong>The tails are much sparser than the cluster.</strong> Linking stars that far apart needs a longer linking length, but then everything else links up too: the giant component forms between 1.5R and 2.0R.</li>
+  <li><strong>The tails cover a large area of sky, so their motions as seen from here change along their length.</strong> Friends-of-friends can follow a slow change only if there is an unbroken chain of close neighbours that each move within 8 km/s of the next, and in tails this sparse there is no such chain.</li>
+</ul>
 <p>In short, adding motion lets the network use linking lengths up to 1.5R before everything merges, against below 0.9R with positions alone. That reaches the start of the tidal tails, but only a small part of them, and at the cost of more chance attachments.</p>
 
 <h2>14. Limitations</h2>
